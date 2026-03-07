@@ -1,3 +1,11 @@
+import os
+from dotenv import load_dotenv
+from langchain_core.output_parsers import StrOutputParser
+from langchain_core.prompts import PromptTemplate
+from langchain_openai import ChatOpenAI
+
+load_dotenv()
+
 PROMPT_TEMPLATE = """
 CONTEXTO:
 {contexto}
@@ -25,5 +33,8 @@ PERGUNTA DO USUÁRIO:
 RESPONDA A "PERGUNTA DO USUÁRIO"
 """
 
-def search_prompt(question=None):
-    pass
+def search_prompt():
+    model_name = os.getenv("OPENAI_CHAT_MODEL", "gpt-5-nano")
+    prompt = PromptTemplate.from_template(PROMPT_TEMPLATE)
+    llm = ChatOpenAI(model=model_name, temperature=0)
+    return prompt | llm | StrOutputParser()

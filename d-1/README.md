@@ -1,5 +1,6 @@
 # Ingestão e Busca Semântica com LangChain e Postgres
 
+## Desafio
 ### Objetivo
 
 1. Ingestão: Ler um arquivo PDF e salvar suas informações em um banco de dados PostgreSQL com extensão pgVector.
@@ -49,11 +50,17 @@ RESPOSTA: Não tenho informações necessárias para responder sua pergunta.
   3. Montar o prompt e chamar a LLM.
   4. Retornar a resposta ao usuário.
 
-### Ordem de execução
-1. Subir o banco de dados:
+### Ordem de execução (para o examinador)
+1. Criar e ativar o venv:
+<pre>python3 -m venv .venv
+source .venv/bin/activate</pre>
+2. Instalar dependências:
+<pre>pip install -r requirements.txt</pre>
+3. Configurar variáveis de ambiente:
+<pre>cp .env.example .env</pre>
+4. Subir o banco de dados:
 <pre>docker compose up -d</pre>
-2. Executar ingestão do PDF:
+5. Executar ingestão do PDF:
 <pre>python src/ingest.py</pre>
-3. Rodar o chat:
+6. Rodar o chat (nesse ponto aqui eu coloquei no terminal mesmo e não hardcoded):
 <pre>python src/chat.py</pre>
-

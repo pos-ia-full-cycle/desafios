@@ -40,7 +40,7 @@ def ingest_pdf():
 
     ids = [f"doc-{i}" for i in range(len(enriched))]
 
-    embeddings_model = os.getenv("OPENAI_EMBEDDING_MODEL") or os.getenv("OPENAI_EMBEDDINGS_MODEL")
+    embeddings_model = os.getenv("OPENAI_EMBEDDING_MODEL")
     if not embeddings_model:
         raise SystemExit("OPENAI_EMBEDDING_MODEL não definido")
     collection_name = os.getenv("PG_VECTOR_COLLECTION_NAME")
